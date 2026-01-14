@@ -1,0 +1,146 @@
+<!DOCTYPE HTML>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Alessandra Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
+</head>
+
+<body>
+    <div class="bg-animation-container">
+    <video autoplay muted loop playsinline class="bg-media">
+        <source src="images/tu-animacion.mp4" type="video/mp4">
+    </video>
+</div>
+    <div id="loader">
+        <div class="loader-content">
+            <img src="images/hamster.gif" alt="Loading..." class="hamster-wheel">
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <header class="header">
+        <a href="#home" class="logo-text">A-LAB</a>
+        <nav class="gnav">
+            <ul>
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#profile">PROFILE</a></li>
+                <li><a href="#works">WORKS</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="section-padding">
+            <h1 class="main-visual-text">PORTA<br>FOLIO</h1>
+            <p class="sub-copy">ALESSANDRA KOHATSU</p>
+        </section>
+
+        <section id="profile" class="section-padding fadein">
+            <h2 class="heading-home">PROFILE</h2>
+            <div class="profile_wrapper">
+                <div class="profile_ph"><img src="images/perfil.png" alt="Me"></div>
+                <div class="profile">
+                    <h3>コハツ アレッサンドラ / KOHATSU ALESSANDRA</h3>
+                    <p class="txt">東京在住、ペルー・リマ出身。グラフィックデザインを専攻中。</p>
+                    <p class="txt">キャラクターを描くことが好きで、ビジュアルを通して感情を伝えることを大切にしています。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="works" class="section-padding fadein">
+            <h2 class="heading-home">WORKS</h2>
+            <div class="course-nav">
+                <a href="#all" class="filter-btn active">ALL</a>
+                <a href="#trial" class="filter-btn">デザイントライアル</a>
+                <a href="#kousei" class="filter-btn">構成</a>
+                <a href="#mac-a" class="filter-btn">MacオペレーションA</a>
+                <a href="#mac-b" class="filter-btn">MacオペレーションB</a>
+                <a href="#typo" class="filter-btn">タイポグラフィ基礎</a>
+                <a href="#basic" class="filter-btn">デザインベーシック</a>
+                <a href="#web" class="filter-btn">WEB基礎</a>
+                <a href="#drawing" class="filter-btn">ドローイング</a>
+                <a href="#photo" class="filter-btn">デジタルフォト入門</a>
+                <a href="#layout" class="filter-btn">レイアウト</a>
+                <a href="#illust" class="filter-btn">イラストレーション</a>
+                <a href="#ad" class="filter-btn">アドバタイジング基礎</a>
+                <a href="#package" class="filter-btn">パッケージ基礎</a>
+            </div>
+
+            <div id="works-container">
+                <div id="illust" class="work-category-block">
+                    <h3 class="category-title">イラストレーション</h3>
+                    <ul class="works-grid">
+                        <li class="works__item">
+                            <video muted playsinline loop class="work-media"><source src="videos/demo1.mp4"></video>
+                            <p class="works__txt">作品 01</p>
+                        </li>
+                        <li class="works__item">
+                            <img src="images/thumb1.jpg" class="work-media">
+                            <p class="works__txt">作品 02</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <div id="web" class="work-category-block">
+                    <h3 class="category-title">WEB基礎</h3>
+                    <ul class="works-grid">
+                        <li class="works__item">
+                            <img src="images/thumb2.jpg" class="work-media">
+                            <p class="works__txt">作品 01</p>
+                        </li>
+                    </ul>
+                </div>
+                </div>
+        </section>
+
+        <section id="contact" class="section-padding fadein">
+            <h2 class="heading-home">CONTACT</h2>
+            <div class="contact-form-wrapper">
+                <form action="mailto:kohatsualessandra@gmail.com" method="POST" enctype="text/plain" class="my-form">
+    <div class="form-item">
+        <input type="text" name="Nombre" placeholder="Name" required>
+    </div>
+    <div class="form-item">
+        <input type="email" name="Email" placeholder="Email" required>
+    </div>
+    <div class="form-item">
+        <textarea name="Mensaje" rows="5" placeholder="Message" required></textarea>
+    </div>
+    <button type="submit" class="btn-submit">Send</button>
+</form>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        $(window).on('load', function() { $('#loader').fadeOut(600); });
+        setTimeout(function() { $('#loader').fadeOut(600); }, 3000);
+
+        $('.filter-btn').click(function(e) {
+            e.preventDefault();
+            const target = $(this).attr('href');
+            const offset = (target === '#all') ? $('#works').offset().top - 80 : $(target).offset().top - 120;
+            $('html, body').animate({ scrollTop: offset }, 800);
+            $('.filter-btn').removeClass('active'); $(this).addClass('active');
+        });
+
+        $('.works__item').hover(
+            function() { $(this).find('video').get(0)?.play(); },
+            function() { const v=$(this).find('video').get(0); if(v){v.pause(); v.currentTime=0;} }
+        );
+
+        $(window).scroll(function() {
+            $('.fadein').each(function() {
+                if($(window).scrollTop() > $(this).offset().top - $(window).height() + 150) $(this).addClass('active');
+            });
+            if($(window).scrollTop() > 100) $('.header').addClass('smaller'); else $('.header').removeClass('smaller');
+        });
+    </script>
+</body>
+</html>
